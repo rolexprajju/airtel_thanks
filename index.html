@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airtel Thanks - My Account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span>airtel</span> thanks</div>
+  <div class="top-actions">
+    <button id="themeBtn" title="Toggle theme">🌙</button>
+    <button id="notificationBtn">🔔</button>
+    <button id="profileBtn">👤</button>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <h3>MY AIRtel</h3>
+    <button class="nav active" data-page="home">🏠 Home</button>
+    <button class="nav" data-page="recharge">📱 Recharge</button>
+    <button class="nav" data-page="plans">📦 Plans</button>
+    <button class="nav" data-page="usage">📊 Data Usage</button>
+    <button class="nav" data-page="payments">💳 Payments</button>
+    <button class="nav" data-page="history">📜 History</button>
+    <button class="nav" data-page="rewards">🎁 Rewards</button>
+    <button class="nav" data-page="services">🌐 Services</button>
+    <button class="nav" data-page="support">🎧 Support</button>
+    <button class="nav" data-page="profile">⚙️ Settings</button>
+  </aside>
+
+  <main class="content">
+
+    <section id="home" class="page active-page">
+      <h1>Welcome to Airtel Thanks! 👋</h1>
+      <p class="muted">Manage your Airtel services in one place.</p>
+
+      <div class="hero">
+        <div>
+          <p>YOUR MOBILE NUMBER</p>
+          <h2 id="homeNumber">+91 98765 43210</h2>
+          <p>Prepaid Account</p>
+          <button class="white-btn" data-go="recharge">Recharge Now →</button>
+        </div>
+        <div class="hero-icon">📱</div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>📶 Data Balance</h3>
+          <h2 id="dataBalance">1.5 GB</h2>
+          <p class="muted">Daily data remaining</p>
+          <div class="progress"><div id="dataBar"></div></div>
+        </div>
+        <div class="card">
+          <h3>📅 Plan Validity</h3>
+          <h2 id="validity">24 Days</h2>
+          <p class="muted">Remaining validity</p>
+        </div>
+        <div class="card">
+          <h3>💰 Account Balance</h3>
+          <h2>₹<span id="walletBalance">500</span></h2>
+          <p class="muted">Demo wallet balance</p>
+        </div>
+        <div class="card">
+          <h3>🎁 Rewards</h3>
+          <h2>120 Points</h2>
+          <p class="muted">Available demo points</p>
+        </div>
+      </div>
+
+      <h2>Quick Actions</h2>
+      <div class="quick-actions">
+        <button data-go="recharge">📲 Recharge</button>
+        <button data-go="plans">📦 View Plans</button>
+        <button data-go="payments">💳 Payments</button>
+        <button data-go="support">🎧 Help</button>
+      </div>
+
+      <h2>Current Plan</h2>
+      <div class="card plan-card">
+        <div>
+          <span class="tag">ACTIVE DEMO PLAN</span>
+          <h2>₹299</h2>
+          <p>Unlimited calls • 1.5 GB/day • 28 Days</p>
+        </div>
+        <button data-go="plans">Explore Plans</button>
+      </div>
+    </section>
+
+    <section id="recharge" class="page">
+      <h1>Mobile Recharge 📱</h1>
+      <div class="card">
+        <label>Mobile Number</label>
+        <input id="rechargeNumber" maxlength="10"
+          placeholder="Enter 10-digit mobile number">
+        <label>Select Recharge Amount</label>
+        <div class="plan-grid" id="rechargeOptions"></div>
+        <label>Or enter custom amount</label>
+        <input id="customAmount" type="number" min="10"
+          placeholder="Enter amount in ₹">
+        <button class="primary-btn" id="rechargeBtn">Proceed to Recharge</button>
+      </div>
+    </section>
+
+    <section id="plans" class="page">
+      <h1>Recharge Plans 📦</h1>
+      <input id="planSearch" placeholder="Search plans...">
+      <div class="plan-grid" id="plansList"></div>
+    </section>
+
+    <section id="usage" class="page">
+      <h1>Data Usage 📊</h1>
+      <div class="card">
+        <h2 id="usageText">0.5 GB used of 2 GB</h2>
+        <div class="progress large"><div id="usageBar"></div></div>
+        <p class="muted">Demo usage information</p>
+        <button class="primary-btn" id="addUsageBtn">Simulate 100 MB Usage</button>
+        <button class="secondary-btn" id="resetUsageBtn">Reset Usage</button>
+      </div>
+    </section>
+
+    <section id="payments" class="page">
+      <h1>Payments & Wallet 💳</h1>
+      <div class="card">
+        <h2>Demo Wallet</h2>
+        <h1>₹<span id="paymentBalance">500</span></h1>
+        <input id="addMoney" type="number" min="1" placeholder="Enter amount">
+        <button class="primary-btn" id="addMoneyBtn">Add Demo Money</button>
+        <p class="muted">No real money or payment is involved.</p>
+      </div>
+      <div class="card">
+        <h3>Payment Methods</h3>
+        <p>📱 UPI – Demo only</p>
+        <p>💳 Debit/Credit Card – Demo only</p>
+        <p>🏦 Net Banking – Demo only</p>
+      </div>
+    </section>
+
+    <section id="history" class="page">
+      <h1>Transaction History 📜</h1>
+      <div class="card">
+        <div id="transactions"></div>
+      </div>
+    </section>
+
+    <section id="rewards" class="page">
+      <h1>Rewards & Offers 🎁</h1>
+      <div class="grid">
+        <div class="card"><h2>🎉 10% OFF</h2><p>Demo shopping coupon</p><button class="claim-btn">Claim</button></div>
+        <div class="card"><h2>🎬 Entertainment</h2><p>Explore entertainment offers</p><button class="claim-btn">Explore</button></div>
+        <div class="card"><h2>🎁 120 Points</h2><p>Demo reward points</p><button class="claim-btn">View</button></div>
+      </div>
+    </section>
+
+    <section id="services" class="page">
+      <h1>My Services 🌐</h1>
+      <div class="grid">
+        <div class="card"><h2>📱 Mobile</h2><p>Prepaid and postpaid demo</p><button data-go="recharge">Manage</button></div>
+        <div class="card"><h2>🏠 Broadband</h2><p>Wi-Fi service demo</p><button class="service-btn">View Details</button></div>
+        <div class="card"><h2>📺 DTH</h2><p>Television service demo</p><button class="service-btn">View Details</button></div>
+        <div class="card"><h2>🌍 International Roaming</h2><p>Roaming information demo</p><button class="service-btn">Explore</button></div>
+      </div>
+    </section>
+
+    <section id="support" class="page">
+      <h1>Customer Support 🎧</h1>
+      <div class="card">
+        <h2>How can we help you?</h2>
+        <input id="supportSearch" placeholder="Search your question...">
+        <div id="faqList">
+          <details><summary>How do I recharge?</summary><p>Open Recharge and select a plan.</p></details>
+          <details><summary>How do I check data balance?</summary><p>Open Data Usage to see demo usage.</p></details>
+          <details><summary>How do I edit my profile?</summary><p>Open Settings and update your details.</p></details>
+          <details><summary>How do I check transactions?</summary><p>Open Transaction History.</p></details>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Contact Support</h3>
+        <input id="supportMessage" placeholder="Type your question">
+        <button class="primary-btn" id="sendSupport">Send Message</button>
+        <p id="supportResponse"></p>
+      </div>
+    </section>
+
+    <section id="profile" class="page">
+      <h1>Profile Settings ⚙️</h1>
+      <div class="card profile-card">
+        <div class="avatar">👤</div>
+        <label>Full Name</label>
+        <input id="profileName" value="Airtel User">
+        <label>Mobile Number</label>
+        <input id="profileNumber" value="9876543210" maxlength="10">
+        <label>Email Address</label>
+        <input id="profileEmail" type="email" value="user@example.com">
+        <label>City</label>
+        <input id="profileCity" value="Bengaluru">
+        <button class="primary-btn" id="saveProfile">Save Changes</button>
+        <p id="profileMessage"></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <button class="close" id="closeModal">✕</button>
+    <h2>Confirm Demo Recharge</h2>
+    <p id="modalText"></p>
+    <p class="muted">This is a simulation. No actual payment will happen.</p>
+    <button class="primary-btn" id="confirmRecharge">Confirm Demo Recharge</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer>Demo project • Not an official Airtel application</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
